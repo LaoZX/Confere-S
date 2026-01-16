@@ -256,15 +256,27 @@ def summarize_total_time():
             return r1
         return normalize_ms(row.get("t_req_received"))
 
-    reg_starts = [reg_start_ts(r) for r in reg_rows if reg_start_ts(r) > 0]
-    reg_ends = [normalize_ms(r.get("t_R5_tx_confirm")) for r in reg_rows if r.get("t_R5_tx_confirm")]
-    reg_ms = max(reg_ends) - min(reg_starts) if reg_starts and reg_ends else 0
+    reg_ms = 0
+    for r in reg_rows:
+        start = reg_start_ts(r)
+        end = normalize_ms(r.get("t_R5_tx_confirm"))
+        if start > 0 and end > 0:
+            dt = end - start
+            if dt >= 0:
+                reg_ms += dt
 
-    sent_times = [normalize_ms(r.get("t_req_sent")) for r in req_rows if r.get("t_req_sent")]
-    dec_times = [normalize_ms(d.get("t_dec_tx_confirm")) for d in dec_rows if d.get("t_dec_tx_confirm")]
-    req_conf_times = [normalize_ms(r.get("t_req_confirm")) for r in req_rows if r.get("t_req_confirm")]
-    acc_end_times = dec_times or req_conf_times
-    acc_ms = max(acc_end_times) - min(sent_times) if sent_times and acc_end_times else 0
+    req_map = {norm_hex(r.get("reqId", "")): r for r in req_rows}
+    acc_ms = 0
+    for d in dec_rows:
+        req = req_map.get(norm_hex(d.get("reqId", "")))
+        if not req:
+            continue
+        start = normalize_ms(req.get("t_req_sent"))
+        end = normalize_ms(d.get("t_dec_tx_confirm"))
+        if start > 0 and end > 0:
+            dt = end - start
+            if dt >= 0:
+                acc_ms += dt
 
     return {
         "registration_total_ms": max(reg_ms, 0),
