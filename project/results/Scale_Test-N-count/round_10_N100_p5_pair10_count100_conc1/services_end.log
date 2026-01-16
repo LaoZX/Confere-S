@@ -1,0 +1,37 @@
+== Stop Services ==
+time="2026-01-16T16:20:57+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container besu2  Stopping
+ Container besu4  Stopping
+ Container besu1  Stopping
+ Container besu3  Stopping
+ Container besu4  Stopped
+ Container besu4  Removing
+ Container besu4  Removed
+ Container besu1  Stopped
+ Container besu1  Removing
+ Container besu1  Removed
+ Container besu3  Stopped
+ Container besu3  Removing
+ Container besu3  Removed
+ Container besu2  Stopped
+ Container besu2  Removing
+ Container besu2  Removed
+ Network scripts_qbftnet  Removing
+ Network scripts_qbftnet  Removed
+QBFT network stopped.
+== Health Checks ==
+-- Chain (QBFT) --
+time="2026-01-16T16:20:58+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+-- AA service --
+
+-- Fog agent --
+decision tx 0xe1622a3988e01e8129384779d56a056b3af3b87e154e0bd3a71179c980a8ac1d mined
+decision tx 0x560c921f93ae0e07d8aab7f525f3e2801e6a75ddea8c11d758b90a504408dc12 mined
+decision tx 0x24c98220ff865007efe13ac13020ba3a71c71d9c63910c9f55fd1e555a244ca8 mined
+decision tx 0x8bb64cd3d43d2e2bf85ef220658d1357b246f4b94e177fb21b520340a62ba75a mined
+decision tx 0xe1e196e189a214b093cac20aedf35966b2c1e7e85894d6b14b49eb2dd35318eb mined
+
+-- PDP host --
+

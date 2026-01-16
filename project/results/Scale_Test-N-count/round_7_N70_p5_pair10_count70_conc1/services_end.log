@@ -1,0 +1,32 @@
+== Stop Services ==
+time="2026-01-16T16:00:36+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container besu2  Stopping
+ Container besu3  Stopping
+ Container besu4  Stopping
+ Container besu1  Stopping
+ Container besu1  Stopped
+ Container besu1  Removing
+ Container besu1  Removed
+ Container besu2  Stopped
+ Container besu2  Removing
+ Container besu2  Removed
+ Container besu3  Stopped
+ Container besu3  Removing
+ Container besu3  Removed
+ Container besu4  Stopped
+ Container besu4  Removing
+ Container besu4  Removed
+ Network scripts_qbftnet  Removing
+ Network scripts_qbftnet  Removed
+QBFT network stopped.
+== Health Checks ==
+-- Chain (QBFT) --
+time="2026-01-16T16:00:37+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+-- AA service --
+
+-- Fog agent --
+
+-- PDP host --
+

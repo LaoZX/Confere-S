@@ -1,0 +1,97 @@
+== Start Chain + Deploy Contracts ==
+time="2026-01-16T15:36:57+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container besu4  Running
+ Container besu1  Running
+ Container besu2  Running
+ Container besu3  Running
+QBFT network started. RPC: http://127.0.0.1:8545
+
+> s-chain-deploy@0.1.0 compile
+> hardhat compile
+
+WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+
+Nothing to compile
+
+> s-chain-deploy@0.1.0 deploy
+> hardhat run scripts/deploy.js --network local
+
+WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+
+Deployments written to /home/ubuntu/project/chain/deploy/deployments.json
+== Build PDP ==
+make -C enclave clean
+make[1]: Entering directory '/home/ubuntu/project/pdp/enclave'
+rm -f *.o Enclave_t.* Enclave.so Enclave.signed.so Enclave_private.pem
+make[1]: Leaving directory '/home/ubuntu/project/pdp/enclave'
+make -C host clean
+make[1]: Entering directory '/home/ubuntu/project/pdp/host'
+rm -f *.o Enclave_u.* pdp_host
+make[1]: Leaving directory '/home/ubuntu/project/pdp/host'
+make -C enclave
+make[1]: Entering directory '/home/ubuntu/project/pdp/enclave'
+/opt/intel/sgxsdk/bin/x64/sgx_edger8r --trusted Enclave.edl --search-path /opt/intel/sgxsdk/include
+cc -Wall -Wextra -O2 -fPIC -nostdinc -fvisibility=hidden -fpie -fstack-protector -I/opt/intel/sgxsdk/include -I/opt/intel/sgxsdk/include/tlibc -I/opt/intel/sgxsdk/include/tlibcxx -I/opt/intel/sgxsdk/include/libcxx -c Enclave_t.c -o Enclave_t.o
+g++ -Wall -Wextra -O2 -fPIC -nostdinc -fvisibility=hidden -fpie -fstack-protector -I/opt/intel/sgxsdk/include -I/opt/intel/sgxsdk/include/tlibc -I/opt/intel/sgxsdk/include/tlibcxx -I/opt/intel/sgxsdk/include/libcxx -fno-exceptions -fno-rtti -c Enclave.cpp -o Enclave.o
+Enclave.cpp: In function ‘sgx_status_t {anonymous}::unseal_keypair(const uint8_t*, uint32_t, KeyPairBlob&)’:
+Enclave.cpp:365:64: warning: unused parameter ‘sealed_in_len’ [-Wunused-parameter]
+  365 | sgx_status_t unseal_keypair(const uint8_t* sealed_in, uint32_t sealed_in_len, KeyPairBlob& out_blob) {
+      |                                                       ~~~~~~~~~^~~~~~~~~~~~~
+g++ Enclave_t.o Enclave.o -o Enclave.so -Wl,-z,relro,-z,now,-z,noexecstack -Wl,--no-undefined -nostdlib -nodefaultlibs -nostartfiles -L/opt/intel/sgxsdk/lib64 -Wl,--whole-archive -lsgx_trts -Wl,--no-whole-archive -Wl,--start-group -lsgx_tstdc -lsgx_tcxx -lsgx_tcrypto -lsgx_tservice -Wl,--end-group -Wl,-Bstatic -Wl,-Bsymbolic -Wl,--no-undefined -Wl,-pie,-eenclave_entry -Wl,--export-dynamic -Wl,--defsym,__ImageBase=0 -Wl,--gc-sections -Wl,--version-script=Enclave.lds
+openssl genrsa -3 -out Enclave_private.pem 3072
+Generating RSA private key, 3072 bit long modulus (2 primes)
+..................................................................................................................++++*.....................................++++*...................................................................................++++
+..............++++*..........++++
+e is 3 (0x03)
+/opt/intel/sgxsdk/bin/x64/sgx_sign sign -key Enclave_private.pem \
+	-enclave Enclave.so -out Enclave.signed.so -config Enclave.config.xml
+tcs_num 4, tcs_max_num 4, tcs_min_pool 1
+[0;32mINFO: Enclave configuration 'MiscSelect' and 'MiscSelectMask' will prevent enclave from using dynamic features. To use the dynamic features on SGX2 platform, suggest to set MiscMask[0]=0 and MiscSelect[0]=1.
+[0mThe required memory is 12189696B.
+The required memory is 0xba0000, 11904 KB.
+handle_compatible_metadata: Overwrite with metadata version 0x100000005
+Succeed.
+<EnclaveConfiguration>
+    <ProdID>0</ProdID>
+    <ISVSVN>0</ISVSVN>
+    <StackMaxSize>0x40000</StackMaxSize>
+    <HeapMaxSize>0x800000</HeapMaxSize>
+    <TCSNum>4</TCSNum>
+    <TCSPolicy>1</TCSPolicy>
+    <DisableDebug>0</DisableDebug>
+    <MiscSelect>0</MiscSelect>
+</EnclaveConfiguration>
+make[1]: Leaving directory '/home/ubuntu/project/pdp/enclave'
+make -C host
+make[1]: Entering directory '/home/ubuntu/project/pdp/host'
+/opt/intel/sgxsdk/bin/x64/sgx_edger8r --untrusted ../enclave/Enclave.edl --search-path /opt/intel/sgxsdk/include --search-path ../enclave
+g++ -Wall -Wextra -O2 -I/opt/intel/sgxsdk/include -I../enclave -I./third_party -std=c++11 -c host.cpp -o host.o
+cc -Wall -Wextra -O2 -I/opt/intel/sgxsdk/include -I../enclave -I./third_party -c Enclave_u.c -o Enclave_u.o
+g++ host.o Enclave_u.o -o pdp_host -L/opt/intel/sgxsdk/lib64 -lsgx_urts -lsgx_uae_service -lsodium -pthread
+make[1]: Leaving directory '/home/ubuntu/project/pdp/host'
+== Generate TEE keypair ==
+8014034773c66ab3d56ead297600863733163dc10c4cf0cb2618859188d90d3f
+== Start PDP host ==
+== Start AA service ==
+== Start Fog agent ==
+== Health Checks ==
+-- Chain (QBFT) --
+time="2026-01-16T15:37:07+08:00" level=warning msg="/home/ubuntu/project/chain/scripts/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME      IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+besu1     hyperledger/besu:23.10.1   "besu --data-path=/v…"   besu1     40 minutes ago   Up 39 minutes (healthy)   8546-8547/tcp, 127.0.0.1:8545->8545/tcp, 8550-8551/tcp, 0.0.0.0:30303->30303/tcp, [::]:30303->30303/tcp
+besu2     hyperledger/besu:23.10.1   "besu --data-path=/v…"   besu2     40 minutes ago   Up 39 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 30303/tcp, 0.0.0.0:30304->30304/tcp, [::]:30304->30304/tcp
+besu3     hyperledger/besu:23.10.1   "besu --data-path=/v…"   besu3     40 minutes ago   Up 39 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 30303/tcp, 0.0.0.0:30305->30305/tcp, [::]:30305->30305/tcp
+besu4     hyperledger/besu:23.10.1   "besu --data-path=/v…"   besu4     40 minutes ago   Up 39 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 30303/tcp, 0.0.0.0:30306->30306/tcp, [::]:30306->30306/tcp
+{"jsonrpc":"2.0","id":1,"result":"0x7da9"}
+-- AA service --
+3578406 python3 -m uvicorn aa_service:APP --host 0.0.0.0 --port 8000 --app-dir /home/ubuntu/project/aa
+3625312 python3 -m uvicorn aa_service:APP --host 0.0.0.0 --port 8000 --app-dir /home/ubuntu/project/aa
+{"pk_curve25519":"72ed715c9947fcd8b3ba6ac6608662edd460a2b3167c2eca7e68bda81f370629","pk_ed25519":"a4ca8f69f1f11087eba91ea4ee40c26597fc5c0bc3bb7487793c728692b2e449"}
+-- Fog agent --
+3578408 python3 /home/ubuntu/project/fog/fog_agent.py
+3625314 python3 /home/ubuntu/project/fog/fog_agent.py
+
+-- PDP host --
+{"status":"ok"}

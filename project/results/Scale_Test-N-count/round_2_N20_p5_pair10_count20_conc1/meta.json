@@ -1,0 +1,13 @@
+{
+  "round": 2,
+  "N": 20,
+  "p": 5,
+  "pair": 10,
+  "count": 20,
+  "concurrency": 1,
+  "run_id": "run1",
+  "seed": 42,
+  "start_utc": "2026-01-16T07:37:53Z",
+  "end_utc": "2026-01-16T07:40:01Z",
+  "exit_status": 0
+}

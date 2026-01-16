@@ -1,0 +1,10 @@
+{
+  "N": 50,
+  "policy_count": 5,
+  "run_id": "run1",
+  "seed": 42,
+  "pairs": 10,
+  "count": 50,
+  "concurrency": 1,
+  "action": "READ"
+}

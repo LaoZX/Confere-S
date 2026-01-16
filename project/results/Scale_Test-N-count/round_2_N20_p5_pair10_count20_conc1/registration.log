@@ -1,0 +1,26 @@
+== Generate dataset ==
+Wrote 20 devices and mapping with seed 42
+== Write run meta ==
+/home/ubuntu/project/results/summary/run_meta.json
+== Clear registration log ==
+== Register first 20 devices via AA ==
+device-0000-run1 200
+device-0001-run1 200
+device-0002-run1 200
+device-0003-run1 200
+device-0004-run1 200
+device-0005-run1 200
+device-0006-run1 200
+device-0007-run1 200
+device-0008-run1 200
+device-0009-run1 200
+device-0010-run1 200
+device-0011-run1 200
+device-0012-run1 200
+device-0013-run1 200
+device-0014-run1 200
+device-0015-run1 200
+device-0016-run1 200
+device-0017-run1 200
+device-0018-run1 200
+device-0019-run1 200

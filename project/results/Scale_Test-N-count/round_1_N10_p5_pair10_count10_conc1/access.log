@@ -1,0 +1,16 @@
+== Clear access logs ==
+== Write run meta ==
+/home/ubuntu/project/results/summary/run_meta.json
+== Send access requests ==
+/home/ubuntu/project/workload/workload.py:185: DeprecationWarning: The attribute rawTransaction on SignedTransaction is deprecated in favor of raw_transaction
+  tx_hash = w3.eth.send_raw_transaction(signed.rawTransaction)
+request tx 0xd5cbe8ffdbf831b1ff1ef5af596d14e24e822a6dccb04c57189eb12cc2ad9670 mined
+request tx 0x8a0e35748c3fb5eded772f7b2054f23f00cd6514f45764f5690d489acac41e7d mined
+request tx 0x2f93a08e9cde718d3ca287e2b26908e9d27c492a26faa25a1b1d4a8598e41b24 mined
+request tx 0x29539629d09ce6680429987bd9ec58349d31314acd44fcf63c1e4abc1aeabcf0 mined
+request tx 0x48f5533c5e6ee8a605a5ebe8f94cc3f24dbfdf576462dea3a3cbd4710eaa160b mined
+request tx 0x7da1a577877aa6a5926e3f29c15c26000533e6dbf23eb2e7b361ad4fa94372a8 mined
+request tx 0x75d73cc17d5e0bd7d5e111166e26a533cc0ab7c3f2cc70cf076341138db1bbf6 mined
+request tx 0x5aa403ec227d1a49d9873662215667116034d778de4c413c024a29e7e2eb7fe8 mined
+request tx 0xeff32e81e6f15f48188244e3bb3419fc49ba1809af339890b0ed99bf0541ecaa mined
+request tx 0xaf993505e1928bf0f02cf13d5c9f7a0f9cd09199e6e9251a8584f4e3b48d2ef8 mined
