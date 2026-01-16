@@ -1,0 +1,1822 @@
+[
+  {
+    "policyId": "policy-1",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-2",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-3",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-4",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-5",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-6",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-7",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-8",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-9",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-10",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-11",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-12",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-13",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-14",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-15",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-16",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-17",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-18",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-19",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-20",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-21",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-22",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-23",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-24",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-25",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-26",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-27",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-28",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-29",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-30",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-31",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-32",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-33",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-34",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-35",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-36",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-37",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-38",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-39",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-40",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-41",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-42",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-43",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-44",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-45",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-46",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "employee"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "subject.location",
+            "op": "REF_EQ",
+            "value": "object.location"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-47",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "monitor_data"
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-48",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {
+            "field": "subject.department",
+            "op": "REF_EQ",
+            "value": "object.ownerDept"
+          },
+          {
+            "field": "object.sensitivityLevel",
+            "op": "IN",
+            "value": [
+              "low",
+              "medium"
+            ]
+          },
+          {
+            "field": "env.timeCategory",
+            "op": "IN",
+            "value": [
+              "working_hours"
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "READ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-49",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {
+            "field": "subject.role",
+            "op": "EQ",
+            "value": "security"
+          },
+          {
+            "field": "object.resourceType",
+            "op": "EQ",
+            "value": "doorLock"
+          },
+          {
+            "field": "env.emergency_mode",
+            "op": "IN",
+            "value": [
+              true
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "EXECUTE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-50",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {
+            "field": "subject.deviceType",
+            "op": "EQ",
+            "value": "computer"
+          },
+          {
+            "field": "subject.organization",
+            "op": "IN",
+            "value": [
+              "acme"
+            ]
+          },
+          {
+            "field": "env.system_load",
+            "op": "IN",
+            "value": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "field": "action",
+            "op": "EQ",
+            "value": "WRITE"
+          }
+        ]
+      }
+    ]
+  }
+]

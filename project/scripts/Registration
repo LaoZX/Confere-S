@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORKLOAD="${BASE_DIR}/workload/workload.py"
+RAW_DIR="${BASE_DIR}/results/raw"
+
+N=""
+P="0"
+
+usage() {
+  echo "Usage: Registration -N <count> [-p <policy_count>] [-run-id <id>] [-seed <seed>]"
+}
+
+RUN_ID="run1"
+SEED="42"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -N)
+      N="${2:-}"
+      shift 2
+      ;;
+    -p)
+      P="${2:-}"
+      shift 2
+      ;;
+    -run-id|--run-id)
+      RUN_ID="${2:-}"
+      shift 2
+      ;;
+    -seed|--seed)
+      SEED="${2:-}"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $1"
+      usage
+      exit 1
+      ;;
+  esac
+done
+
+if [ -z "${N}" ]; then
+  usage
+  exit 1
+fi
+
+echo "== Generate dataset =="
+python3 "${WORKLOAD}" generate --N "${N}" --seed "${SEED}" --run-id "${RUN_ID}" -p "${P}"
+
+echo "== Write run meta =="
+python3 - <<PY
+import json
+from pathlib import Path
+
+meta = {
+    "N": int("${N}"),
+    "policy_count": int("${P}"),
+    "run_id": "${RUN_ID}",
+    "seed": int("${SEED}"),
+}
+path = Path(r"${BASE_DIR}") / "results" / "summary" / "run_meta.json"
+path.parent.mkdir(parents=True, exist_ok=True)
+path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+print(path)
+PY
+
+echo "== Clear registration log =="
+rm -f "${RAW_DIR}/aa_registration.jsonl"
+
+echo "== Register first ${N} devices via AA =="
+python3 - <<PY
+import json, requests, base64
+from nacl import public
+
+N = int("${N}")
+base = "/home/ubuntu/project"
+devices = json.load(open(f"{base}/data/devices.json"))
+pk_hex = requests.get("http://127.0.0.1:8000/pubkey", timeout=5).json()["pk_curve25519"]
+pk = public.PublicKey(bytes.fromhex(pk_hex))
+
+def seal_box(msg: bytes) -> str:
+    sealed = public.SealedBox(pk).encrypt(msg)
+    return base64.b64encode(sealed).decode("ascii")
+
+import time
+
+for d in devices[:N]:
+    payload = {
+        "device_ID": d["device_ID"],
+        "manufacturer_meta": d["manufacturer_meta"],
+        "nonce_D": "n1",
+        "ts": int(time.time() * 1000),
+    }
+    msg_r1 = seal_box(json.dumps(payload).encode("utf-8"))
+    r = requests.post("http://127.0.0.1:8000/register_request", json={"msg_r1": msg_r1}, timeout=10)
+    print(d["device_ID"], r.status_code)
+PY

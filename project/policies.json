@@ -1,0 +1,80 @@
+[
+  {
+    "policyId": "policy-1",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {"field": "subject.role", "op": "EQ", "value": "employee"},
+          {"field": "object.resourceType", "op": "EQ", "value": "doorLock"},
+          {"field": "subject.location", "op": "REF_EQ", "value": "object.location"},
+          {"field": "env.timeCategory", "op": "IN", "value": ["working_hours"] },
+          {"field": "action", "op": "EQ", "value": "EXECUTE"}
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-2",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {"field": "subject.department", "op": "EQ", "value": "security"},
+          {"field": "subject.deviceType", "op": "EQ", "value": "computer"},
+          {"field": "object.resourceType", "op": "EQ", "value": "monitor_data"},
+          {"field": "env.timeCategory", "op": "IN", "value": ["working_hours"] },
+          {"field": "action", "op": "EQ", "value": "READ"}
+        ]
+      }
+    ]
+  }
+  ,
+  {
+    "policyId": "policy-3",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "READ",
+        "clauses": [
+          {"field": "subject.department", "op": "REF_EQ", "value": "object.ownerDept"},
+          {"field": "object.sensitivityLevel", "op": "IN", "value": ["low", "medium"]},
+          {"field": "env.timeCategory", "op": "IN", "value": ["working_hours"]},
+          {"field": "action", "op": "EQ", "value": "READ"}
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-4",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "EXECUTE",
+        "clauses": [
+          {"field": "subject.role", "op": "EQ", "value": "security"},
+          {"field": "object.resourceType", "op": "EQ", "value": "doorLock"},
+          {"field": "env.emergency_mode", "op": "IN", "value": [true]},
+          {"field": "action", "op": "EQ", "value": "EXECUTE"}
+        ]
+      }
+    ]
+  },
+  {
+    "policyId": "policy-5",
+    "rules": [
+      {
+        "effect": "PERMIT",
+        "action": "WRITE",
+        "clauses": [
+          {"field": "subject.deviceType", "op": "EQ", "value": "computer"},
+          {"field": "subject.organization", "op": "IN", "value": ["acme"]},
+          {"field": "env.system_load", "op": "IN", "value": [10, 20, 30]},
+          {"field": "action", "op": "EQ", "value": "WRITE"}
+        ]
+      }
+    ]
+  }
+]

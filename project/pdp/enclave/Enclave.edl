@@ -1,0 +1,65 @@
+enclave {
+    from "sgx_tstdc.edl" import *;
+
+    trusted {
+        public sgx_status_t ecall_get_or_create_key(
+            [in, size=sealed_in_len] uint8_t* sealed_in,
+            uint32_t sealed_in_len,
+            [out, size=sealed_out_len] uint8_t* sealed_out,
+            uint32_t sealed_out_len,
+            [out] uint32_t* sealed_out_size,
+            [out, size=64] uint8_t* pubkey_out
+        );
+
+        public sgx_status_t ecall_register(
+            [in, size=regcred_len] uint8_t* regcred,
+            uint32_t regcred_len,
+            [in, size=sig_len] uint8_t* sig_aa,
+            uint32_t sig_len,
+            [out, size=attr_sealed_len] uint8_t* attr_sealed,
+            uint32_t attr_sealed_len,
+            [out, size=policy_sealed_len] uint8_t* policy_sealed,
+            uint32_t policy_sealed_len,
+            [out] uint32_t* attr_sealed_size,
+            [out] uint32_t* policy_sealed_size,
+            [out, size=32] uint8_t* attr_commit,
+            [out, size=32] uint8_t* policy_commit,
+            [out] uint32_t* subject_ver,
+            [out] uint32_t* policy_ver
+        );
+
+        public sgx_status_t ecall_load_policies(
+            [in, size=policies_len] uint8_t* policies,
+            uint32_t policies_len
+        );
+
+        public sgx_status_t ecall_evaluate(
+            [in, size=req_id_len] uint8_t* req_id,
+            uint32_t req_id_len,
+            [in, size=subject_uid_len] uint8_t* subject_uid,
+            uint32_t subject_uid_len,
+            [in, size=object_uid_len] uint8_t* object_uid,
+            uint32_t object_uid_len,
+            [in, size=action_len] uint8_t* action,
+            uint32_t action_len,
+            [in, size=action_name_len] uint8_t* action_name,
+            uint32_t action_name_len,
+            [in, size=env_len] uint8_t* env_json,
+            uint32_t env_len,
+            [in, size=subject_sealed_len] uint8_t* subject_sealed,
+            uint32_t subject_sealed_len,
+            [in, size=object_sealed_len] uint8_t* object_sealed,
+            uint32_t object_sealed_len,
+            [out] uint8_t* decision,
+            [out] uint32_t* reason_code,
+            [out] uint32_t* subject_ver,
+            [out] uint32_t* policy_ver,
+            [out, size=32] uint8_t* decision_hash,
+            [out, size=64] uint8_t* sig_tee
+        );
+    };
+
+    untrusted {
+        void ocall_print([in, string] const char* str);
+    };
+};

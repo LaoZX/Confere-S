@@ -1,0 +1,302 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="${HOME}/project"
+SCRIPTS_DIR="${ROOT}/scripts"
+RESULTS_DIR="${ROOT}/results"
+RAW_DIR="${RESULTS_DIR}/raw"
+SUMMARY_DIR="${RESULTS_DIR}/summary"
+
+DEFAULT_N=10
+DEFAULT_P=5
+DEFAULT_COUNT=10
+DEFAULT_PAIR=10
+DEFAULT_CONCURRENCY=1
+DEFAULT_RUN_ID="run1"
+DEFAULT_SEED=42
+
+STEP_N=10
+STEP_P=5
+STEP_COUNT=10
+
+MAX_N=""
+MAX_P=""
+MAX_COUNT=""
+PAIR="${DEFAULT_PAIR}"
+CONCURRENCY="${DEFAULT_CONCURRENCY}"
+RUN_ID="${DEFAULT_RUN_ID}"
+SEED="${DEFAULT_SEED}"
+
+print_usage() {
+  cat <<'EOF'
+Usage: Scale_Test [options]
+
+Options:
+  -N <maxN>           Sweep N from 10..maxN (step 10)
+  -p <maxP>           Sweep p from 5..maxP (step 5)
+  -count <maxCount>   Sweep count from 10..maxCount (step 10)
+  -pair <pair>        Fixed access pairs for all rounds (default 10)
+  -concurrency <n>    Fixed access concurrency for all rounds (default 1)
+  -run-id <runId>     Run ID suffix (default run1)
+  -seed <seed>        Seed for dataset and access (default 42)
+  -h, --help          Show this help
+
+Examples:
+  Scale_Test
+  Scale_Test -N 100
+  Scale_Test -p 30 -concurrency 20
+  Scale_Test -pair 5 -N 100
+EOF
+}
+
+is_int() {
+  [[ "$1" =~ ^[0-9]+$ ]]
+}
+
+validate_sweep() {
+  local name="$1"
+  local value="$2"
+  local min="$3"
+  local max="$4"
+  local step="$5"
+  if ! is_int "${value}"; then
+    echo "Invalid ${name}: ${value} (not an integer)" >&2
+    return 1
+  fi
+  if [ "${value}" -lt "${min}" ] || [ "${value}" -gt "${max}" ]; then
+    echo "Invalid ${name}: ${value} (must be ${min}-${max})" >&2
+    return 1
+  fi
+  if [ $((value % step)) -ne 0 ]; then
+    echo "Invalid ${name}: ${value} (must be multiple of ${step})" >&2
+    return 1
+  fi
+  return 0
+}
+
+validate_fixed_positive() {
+  local name="$1"
+  local value="$2"
+  if ! is_int "${value}" || [ "${value}" -le 0 ]; then
+    echo "Invalid ${name}: ${value} (must be positive integer)" >&2
+    return 1
+  fi
+  return 0
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -N)
+      MAX_N="${2:-}"
+      shift 2
+      ;;
+    -p)
+      MAX_P="${2:-}"
+      shift 2
+      ;;
+    -count)
+      MAX_COUNT="${2:-}"
+      shift 2
+      ;;
+    -pair)
+      PAIR="${2:-}"
+      shift 2
+      ;;
+    -concurrency)
+      CONCURRENCY="${2:-}"
+      shift 2
+      ;;
+    -run-id)
+      RUN_ID="${2:-}"
+      shift 2
+      ;;
+    -seed)
+      SEED="${2:-}"
+      shift 2
+      ;;
+    -h|--help)
+      print_usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      print_usage
+      exit 1
+      ;;
+  esac
+done
+
+if [ -n "${MAX_N}" ] && ! validate_sweep "N" "${MAX_N}" 10 100 "${STEP_N}"; then
+  print_usage
+  exit 1
+fi
+if [ -n "${MAX_P}" ] && ! validate_sweep "p" "${MAX_P}" 5 50 "${STEP_P}"; then
+  print_usage
+  exit 1
+fi
+if [ -n "${MAX_COUNT}" ] && ! validate_sweep "count" "${MAX_COUNT}" 10 100 "${STEP_COUNT}"; then
+  print_usage
+  exit 1
+fi
+if ! validate_fixed_positive "pair" "${PAIR}"; then
+  print_usage
+  exit 1
+fi
+if ! validate_fixed_positive "concurrency" "${CONCURRENCY}"; then
+  print_usage
+  exit 1
+fi
+
+rounds=1
+if [ -n "${MAX_N}" ] || [ -n "${MAX_P}" ] || [ -n "${MAX_COUNT}" ]; then
+  rounds=0
+  if [ -n "${MAX_N}" ]; then
+    rounds=$((rounds > ((MAX_N - DEFAULT_N) / STEP_N + 1) ? rounds : ((MAX_N - DEFAULT_N) / STEP_N + 1)))
+  fi
+  if [ -n "${MAX_P}" ]; then
+    rounds=$((rounds > ((MAX_P - DEFAULT_P) / STEP_P + 1) ? rounds : ((MAX_P - DEFAULT_P) / STEP_P + 1)))
+  fi
+  if [ -n "${MAX_COUNT}" ]; then
+    rounds=$((rounds > ((MAX_COUNT - DEFAULT_COUNT) / STEP_COUNT + 1) ? rounds : ((MAX_COUNT - DEFAULT_COUNT) / STEP_COUNT + 1)))
+  fi
+  if [ "${rounds}" -le 0 ]; then
+    rounds=1
+  fi
+fi
+
+timestamp="$(date +%Y%m%d_%H%M%S)"
+session_dir="${RESULTS_DIR}/Scale_Tests/${RUN_ID}_${timestamp}"
+mkdir -p "${session_dir}"
+
+cleanup() {
+  "${SCRIPTS_DIR}/Services" -end >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+copy_artifacts() {
+  local round_dir="$1"
+  if [ -d "${SUMMARY_DIR}" ]; then
+    mkdir -p "${round_dir}/summary"
+    cp -r "${SUMMARY_DIR}/." "${round_dir}/summary/" || true
+  else
+    echo "WARN: summary dir missing" >> "${round_dir}/summarize.log"
+  fi
+  if [ -d "${RAW_DIR}" ]; then
+    mkdir -p "${round_dir}/raw"
+    cp -r "${RAW_DIR}/." "${round_dir}/raw/" || true
+  else
+    echo "WARN: raw dir missing" >> "${round_dir}/summarize.log"
+  fi
+}
+
+wait_for_decisions() {
+  local target="$1"
+  local timeout_s="$2"
+  local start
+  start=$(date +%s)
+  while true; do
+    if [ -f "${RAW_DIR}/access_decision.jsonl" ]; then
+      local count
+      count=$(wc -l < "${RAW_DIR}/access_decision.jsonl" | tr -d ' ')
+      if [ "${count}" -ge "${target}" ]; then
+        return 0
+      fi
+    fi
+    if [ $(( $(date +%s) - start )) -ge "${timeout_s}" ]; then
+      return 1
+    fi
+    sleep 2
+  done
+}
+
+wait_for_services() {
+  for _ in {1..10}; do
+    if pgrep -af fog_agent.py >/dev/null 2>&1 && pgrep -af pdp_host >/dev/null 2>&1; then
+      if curl -s http://127.0.0.1:9000/health >/dev/null 2>&1 && \
+         curl -s http://127.0.0.1:8000/pubkey >/dev/null 2>&1; then
+        return 0
+      fi
+    fi
+    sleep 2
+  done
+  return 1
+}
+
+current_n="${DEFAULT_N}"
+current_p="${DEFAULT_P}"
+current_count="${DEFAULT_COUNT}"
+
+for round in $(seq 1 "${rounds}"); do
+  if [ -n "${MAX_N}" ] && [ "${current_n}" -lt "${MAX_N}" ]; then
+    current_n=$((DEFAULT_N + (round - 1) * STEP_N))
+    if [ "${current_n}" -gt "${MAX_N}" ]; then
+      current_n="${MAX_N}"
+    fi
+  fi
+  if [ -n "${MAX_P}" ] && [ "${current_p}" -lt "${MAX_P}" ]; then
+    current_p=$((DEFAULT_P + (round - 1) * STEP_P))
+    if [ "${current_p}" -gt "${MAX_P}" ]; then
+      current_p="${MAX_P}"
+    fi
+  fi
+  if [ -n "${MAX_COUNT}" ] && [ "${current_count}" -lt "${MAX_COUNT}" ]; then
+    current_count=$((DEFAULT_COUNT + (round - 1) * STEP_COUNT))
+    if [ "${current_count}" -gt "${MAX_COUNT}" ]; then
+      current_count="${MAX_COUNT}"
+    fi
+  fi
+
+  round_dir="${session_dir}/round_${round}_N${current_n}_p${current_p}_pair${PAIR}_count${current_count}_conc${CONCURRENCY}"
+  mkdir -p "${round_dir}"
+  start_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  exit_status=0
+
+  "${SCRIPTS_DIR}/Services" -start > "${round_dir}/services_start.log" 2>&1 || exit_status=$?
+  if [ "${exit_status}" -eq 0 ]; then
+    if ! wait_for_services; then
+      echo "Services not healthy after start" >> "${round_dir}/services_start.log"
+      exit_status=1
+    fi
+  fi
+  if [ "${exit_status}" -eq 0 ]; then
+    "${SCRIPTS_DIR}/Registration" -N "${current_n}" -p "${current_p}" -run-id "${RUN_ID}" -seed "${SEED}" \
+      > "${round_dir}/registration.log" 2>&1 || exit_status=$?
+  fi
+  if [ "${exit_status}" -eq 0 ]; then
+    "${SCRIPTS_DIR}/Access" -pair "${PAIR}" -count "${current_count}" -concurrency "${CONCURRENCY}" \
+      > "${round_dir}/access.log" 2>&1 || exit_status=$?
+  fi
+  if [ "${exit_status}" -eq 0 ]; then
+    timeout_s=$((120 + current_count))
+    if ! wait_for_decisions "${current_count}" "${timeout_s}"; then
+      echo "WARN: timeout waiting for decisions after ${timeout_s}s" >> "${round_dir}/access.log"
+    fi
+  fi
+  if [ "${exit_status}" -eq 0 ]; then
+    python3 "${ROOT}/workload/summarize.py" > "${round_dir}/summarize.log" 2>&1 || exit_status=$?
+  fi
+
+  copy_artifacts "${round_dir}"
+  "${SCRIPTS_DIR}/Services" -end > "${round_dir}/services_end.log" 2>&1 || true
+
+  end_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  cat > "${round_dir}/meta.json" <<EOF
+{
+  "round": ${round},
+  "N": ${current_n},
+  "p": ${current_p},
+  "pair": ${PAIR},
+  "count": ${current_count},
+  "concurrency": ${CONCURRENCY},
+  "run_id": "${RUN_ID}",
+  "seed": ${SEED},
+  "start_utc": "${start_ts}",
+  "end_utc": "${end_ts}",
+  "exit_status": ${exit_status}
+}
+EOF
+
+  if [ "${exit_status}" -ne 0 ]; then
+    echo "Round ${round} failed with status ${exit_status}. See logs in ${round_dir}." >&2
+  fi
+done

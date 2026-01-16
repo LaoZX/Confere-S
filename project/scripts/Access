@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORKLOAD="${BASE_DIR}/workload/workload.py"
+RAW_DIR="${BASE_DIR}/results/raw"
+
+PAIRS="10"
+COUNT="100"
+CONCURRENCY="1"
+
+usage() {
+  echo "Usage: Access -pair <pairs> -count <count> [-concurrency <n>]"
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -pair)
+      PAIRS="${2:-}"
+      shift 2
+      ;;
+    -count)
+      COUNT="${2:-}"
+      shift 2
+      ;;
+    -concurrency)
+      CONCURRENCY="${2:-}"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $1"
+      usage
+      exit 1
+      ;;
+  esac
+done
+
+echo "== Clear access logs =="
+rm -f "${RAW_DIR}/access_request.jsonl" "${RAW_DIR}/access_decision.jsonl"
+
+echo "== Write run meta =="
+python3 - <<PY
+import json
+from pathlib import Path
+
+meta_path = Path(r"${BASE_DIR}") / "results" / "summary" / "run_meta.json"
+meta = {}
+if meta_path.exists():
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+meta.update({
+    "pairs": int("${PAIRS}"),
+    "count": int("${COUNT}"),
+    "concurrency": int("${CONCURRENCY}"),
+    "action": "READ",
+    "seed": 42,
+})
+meta_path.parent.mkdir(parents=True, exist_ok=True)
+meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+print(meta_path)
+PY
+
+echo "== Send access requests =="
+if [ -z "${WORKLOAD_PRIVATE_KEY:-}" ]; then
+  if [ -f "${BASE_DIR}/chain/qbft/nodes/node0/key" ]; then
+    export WORKLOAD_PRIVATE_KEY="$(cat "${BASE_DIR}/chain/qbft/nodes/node0/key")"
+  fi
+fi
+python3 "${WORKLOAD}" access --from-devices --pairs "${PAIRS}" --seed 42 --action READ \
+  --count "${COUNT}" --concurrency "${CONCURRENCY}"

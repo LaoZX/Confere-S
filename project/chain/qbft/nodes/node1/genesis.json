@@ -1,0 +1,25 @@
+{
+  "config": {
+    "chainId": 1337,
+    "londonBlock": 0,
+    "qbft": {
+      "blockperiodseconds": 2,
+      "epochlength": 30000,
+      "requesttimeoutseconds": 10
+    }
+  },
+  "nonce": "0x0",
+  "timestamp": "0x5",
+  "gasLimit": "0x1fffffffffffff",
+  "difficulty": "0x1",
+  "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+  "alloc": {
+    "0x3a251d619aae07b8e11b3de3bb1372ec7af10567": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0xc81581c7a63b0d586b9e418ebd224e0b92d34a5a": {
+      "balance": "0x3635C9ADC5DEA00000"
+    }
+  },
+  "extraData": "0xf87aa00000000000000000000000000000000000000000000000000000000000000000f85494c81581c7a63b0d586b9e418ebd224e0b92d34a5a94db02088601d3f86f5ce6202b962652e8fc862ee6943a251d619aae07b8e11b3de3bb1372ec7af1056794e62295eb5d03f463ea9c3f63dc9386881a179f44c080c0"
+}

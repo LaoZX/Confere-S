@@ -1,0 +1,4 @@
+#This file contains the IP Addresses (global and local) used by the running instance of Besu. This file will be deleted after the node is shutdown.
+#Sun Jan 11 15:02:18 GMT 2026
+local-ip=172.25.0.5
+global-ip=172.25.0.5

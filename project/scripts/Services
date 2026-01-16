@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CHAIN_DIR="${BASE_DIR}/chain"
+PDP_DIR="${BASE_DIR}/pdp"
+AA_DIR="${BASE_DIR}/aa"
+FOG_DIR="${BASE_DIR}/fog"
+
+print_usage() {
+  echo "Usage: Services -start | -end | -status"
+}
+
+health_checks() {
+  echo "== Health Checks =="
+  echo "-- Chain (QBFT) --"
+  (cd "${CHAIN_DIR}/scripts" && ./status_qbft.sh) || true
+  curl -s -H "Content-Type: application/json" \
+    -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' \
+    http://127.0.0.1:8545 || true
+  echo
+  echo "-- AA service --"
+  pgrep -af "uvicorn aa_service:APP" || true
+  curl -s http://127.0.0.1:8000/pubkey || true
+  echo
+  echo "-- Fog agent --"
+  pgrep -af fog_agent.py || true
+  tail -n 5 "${FOG_DIR}/fog_agent.log" || true
+  echo
+  echo "-- PDP host --"
+  curl -s http://127.0.0.1:9000/health || true
+  echo
+}
+
+wait_for_rpc() {
+  for i in {1..30}; do
+    if curl -s -H "Content-Type: application/json" \
+      -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' \
+      http://127.0.0.1:8545 | grep -q '"result"'; then
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
+
+deploy_contracts() {
+  local deploy_dir="${CHAIN_DIR}/deploy"
+  for i in {1..5}; do
+    if (cd "${deploy_dir}" && \
+      export DEPLOYER_PRIVATE_KEY="$(cat "${CHAIN_DIR}/qbft/nodes/node0/key")" && \
+      export HARDHAT_DISABLE_TELEMETRY=1 && \
+      ./deploy.sh); then
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
+
+start_services() {
+  echo "== Start Chain + Deploy Contracts =="
+  (cd "${CHAIN_DIR}/scripts" && ./start_qbft.sh)
+  wait_for_rpc || echo "WARN: chain RPC not ready yet"
+  deploy_contracts || echo "WARN: deploy failed; check chain RPC"
+
+  echo "== Build PDP =="
+  (cd "${PDP_DIR}" && make clean && make)
+
+  echo "== Generate TEE keypair =="
+  python3 - <<'PY'
+from nacl import public
+from nacl.encoding import RawEncoder
+from pathlib import Path
+key = public.PrivateKey.generate()
+priv = key.encode(encoder=RawEncoder).hex()
+pub = key.public_key.encode(encoder=RawEncoder).hex()
+base = Path('~/project/aa').expanduser()
+base.mkdir(parents=True, exist_ok=True)
+(base / 'tee_priv.key').write_text(priv + '\n')
+(base / 'tee_pub.key').write_text(pub + '\n')
+print(pub)
+PY
+
+  echo "== Start PDP host =="
+  rm -f "${PDP_DIR}/sealed/tee_sign_key.bin" "${PDP_DIR}/tee_sign_pub.hex"
+  nohup "${PDP_DIR}/host/pdp_host" > "${PDP_DIR}/host/pdp_host.log" 2>&1 &
+
+  echo "== Start AA service =="
+  export AA_PRIVATE_KEY="$(cat "${CHAIN_DIR}/qbft/nodes/node0/key")"
+  export AA_ALLOW_MOCK_PDP=0
+  nohup python3 -m uvicorn aa_service:APP --host 0.0.0.0 --port 8000 --app-dir "${AA_DIR}" \
+    > "${AA_DIR}/aa_service.log" 2>&1 &
+
+  echo "== Start Fog agent =="
+  export FOG_PRIVATE_KEY="$(cat "${CHAIN_DIR}/qbft/nodes/node0/key")"
+  export FOG_USE_PDP=1
+  export PDP_URL="http://127.0.0.1:9000/evaluate"
+  export CHAIN_RPC_URL="http://127.0.0.1:8545"
+  nohup python3 "${FOG_DIR}/fog_agent.py" > "${FOG_DIR}/fog_agent.log" 2>&1 &
+
+  health_checks
+}
+
+end_services() {
+  echo "== Stop Services =="
+  pkill -f fog_agent.py || true
+  pkill -f "uvicorn aa_service:APP" || true
+  pkill -f pdp_host || true
+  (cd "${CHAIN_DIR}/scripts" && ./stop_qbft.sh) || true
+  health_checks
+}
+
+if [ "$#" -ne 1 ]; then
+  print_usage
+  exit 1
+fi
+
+case "$1" in
+  -start)
+    start_services
+    ;;
+  -end)
+    end_services
+    ;;
+  -status)
+    health_checks
+    ;;
+  *)
+    print_usage
+    exit 1
+    ;;
+esac

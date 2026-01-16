@@ -1,0 +1,111 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "/home/ubuntu/project/chain/contracts/AccessRequestContract.sol": {
+      "lastModificationDate": 1767968353617,
+      "contentHash": "4b7f05278875de61256e54d80aff1258",
+      "sourceName": "contracts/AccessRequestContract.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "AccessRequestContract",
+        "IRegistryContract"
+      ]
+    },
+    "/home/ubuntu/project/chain/contracts/DecisionContract.sol": {
+      "lastModificationDate": 1767968353617,
+      "contentHash": "9178aa6e796f32d5f58204c6d7fd1318",
+      "sourceName": "contracts/DecisionContract.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "DecisionContract"
+      ]
+    },
+    "/home/ubuntu/project/chain/contracts/RegistryContract.sol": {
+      "lastModificationDate": 1767968353617,
+      "contentHash": "52109262ce7c62a64fbc516d2469e2f2",
+      "sourceName": "contracts/RegistryContract.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "RegistryContract"
+      ]
+    }
+  }
+}

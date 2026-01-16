@@ -1,0 +1,114 @@
+version: "3.8"
+
+services:
+  besu1:
+    image: hyperledger/besu:23.10.1
+    container_name: besu1
+    volumes:
+      - ../qbft/nodes/node0:/var/lib/besu
+    networks:
+      qbftnet:
+        ipv4_address: 172.25.0.2
+    ports:
+      - "127.0.0.1:8545:8545"
+      - "30303:30303"
+    command: >
+      --data-path=/var/lib/besu
+      --genesis-file=/var/lib/besu/genesis.json
+      --network-id=1337
+      --rpc-http-enabled
+      --rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN
+      --rpc-http-host=0.0.0.0
+      --rpc-http-cors-origins=*
+      --rpc-http-port=8545
+      --host-allowlist=*
+      --p2p-host=172.25.0.2
+      --p2p-port=30303
+      --sync-mode=FULL
+      --min-gas-price=0
+    restart: unless-stopped
+
+  besu2:
+    image: hyperledger/besu:23.10.1
+    container_name: besu2
+    volumes:
+      - ../qbft/nodes/node1:/var/lib/besu
+    networks:
+      qbftnet:
+        ipv4_address: 172.25.0.3
+    ports:
+      - "30304:30304"
+    command: >
+      --data-path=/var/lib/besu
+      --genesis-file=/var/lib/besu/genesis.json
+      --network-id=1337
+      --rpc-http-enabled
+      --rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN
+      --rpc-http-host=0.0.0.0
+      --rpc-http-cors-origins=*
+      --rpc-http-port=8546
+      --host-allowlist=*
+      --p2p-host=172.25.0.3
+      --p2p-port=30304
+      --sync-mode=FULL
+      --min-gas-price=0
+    restart: unless-stopped
+
+  besu3:
+    image: hyperledger/besu:23.10.1
+    container_name: besu3
+    volumes:
+      - ../qbft/nodes/node2:/var/lib/besu
+    networks:
+      qbftnet:
+        ipv4_address: 172.25.0.4
+    ports:
+      - "30305:30305"
+    command: >
+      --data-path=/var/lib/besu
+      --genesis-file=/var/lib/besu/genesis.json
+      --network-id=1337
+      --rpc-http-enabled
+      --rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN
+      --rpc-http-host=0.0.0.0
+      --rpc-http-cors-origins=*
+      --rpc-http-port=8547
+      --host-allowlist=*
+      --p2p-host=172.25.0.4
+      --p2p-port=30305
+      --sync-mode=FULL
+      --min-gas-price=0
+    restart: unless-stopped
+
+  besu4:
+    image: hyperledger/besu:23.10.1
+    container_name: besu4
+    volumes:
+      - ../qbft/nodes/node3:/var/lib/besu
+    networks:
+      qbftnet:
+        ipv4_address: 172.25.0.5
+    ports:
+      - "30306:30306"
+    command: >
+      --data-path=/var/lib/besu
+      --genesis-file=/var/lib/besu/genesis.json
+      --network-id=1337
+      --rpc-http-enabled
+      --rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN
+      --rpc-http-host=0.0.0.0
+      --rpc-http-cors-origins=*
+      --rpc-http-port=8548
+      --host-allowlist=*
+      --p2p-host=172.25.0.5
+      --p2p-port=30306
+      --sync-mode=FULL
+      --min-gas-price=0
+    restart: unless-stopped
+
+networks:
+  qbftnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16

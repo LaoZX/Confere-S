@@ -1,0 +1,602 @@
+{
+  "device-0000-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "operations",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0001-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L1"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0002-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "operations",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "security",
+      "sensitivityLevel": "medium",
+      "location": "L2"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0003-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "operations",
+      "sensitivityLevel": "medium",
+      "location": "L1"
+    },
+    "policyId": "policy-4",
+    "policyRef": "policy-4",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0004-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "acme",
+      "department": "operations",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "operations",
+      "sensitivityLevel": "low",
+      "location": "L3"
+    },
+    "policyId": "policy-3",
+    "policyRef": "policy-3",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0005-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "security",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "security",
+      "sensitivityLevel": "medium",
+      "location": "L3"
+    },
+    "policyId": "policy-3",
+    "policyRef": "policy-3",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0006-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-4",
+    "policyRef": "policy-4",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0007-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L2"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0008-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "operations",
+      "sensitivityLevel": "medium",
+      "location": "L1"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0009-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "operations",
+      "sensitivityLevel": "high",
+      "location": "L2"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0010-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "security",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "low",
+      "location": "L1"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0011-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "operations",
+      "office": "HQ-1",
+      "deviceType": "computer",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "security",
+      "sensitivityLevel": "high",
+      "location": "L2"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0012-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "operations",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "security",
+      "sensitivityLevel": "medium",
+      "location": "L1"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0013-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "operations",
+      "office": "HQ-1",
+      "deviceType": "sensor",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "security",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0014-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "sensor",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "low",
+      "location": "L2"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0015-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "acme",
+      "department": "operations",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L1"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0016-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "operations",
+      "sensitivityLevel": "low",
+      "location": "L3"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0017-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "medium",
+      "location": "L1"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0018-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "low",
+      "location": "L1"
+    },
+    "policyId": "policy-3",
+    "policyRef": "policy-3",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0019-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "operations",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0020-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "security",
+      "sensitivityLevel": "medium",
+      "location": "L2"
+    },
+    "policyId": "policy-4",
+    "policyRef": "policy-4",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0021-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "low",
+      "location": "L1"
+    },
+    "policyId": "policy-3",
+    "policyRef": "policy-3",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0022-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "computer",
+      "location": "L1"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "security",
+      "sensitivityLevel": "high",
+      "location": "L1"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0023-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "computer",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "security",
+      "sensitivityLevel": "low",
+      "location": "L1"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0024-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "globex",
+      "department": "security",
+      "office": "HQ-2",
+      "deviceType": "computer",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "operations",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-2",
+    "policyRef": "policy-2",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0025-run3": {
+    "attrs_subject": {
+      "role": "employee",
+      "organization": "globex",
+      "department": "engineering",
+      "office": "HQ-1",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "hvac",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L2"
+    },
+    "policyId": "policy-1",
+    "policyRef": "policy-1",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0026-run3": {
+    "attrs_subject": {
+      "role": "contractor",
+      "organization": "globex",
+      "department": "operations",
+      "office": "HQ-1",
+      "deviceType": "badge",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "low",
+      "location": "L3"
+    },
+    "policyId": "policy-5",
+    "policyRef": "policy-5",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0027-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "acme",
+      "department": "operations",
+      "office": "HQ-1",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "operations",
+      "sensitivityLevel": "low",
+      "location": "L2"
+    },
+    "policyId": "policy-3",
+    "policyRef": "policy-3",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0028-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "acme",
+      "department": "operations",
+      "office": "HQ-2",
+      "deviceType": "badge",
+      "location": "L2"
+    },
+    "attrs_object": {
+      "resourceType": "monitor_data",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L3"
+    },
+    "policyId": "policy-4",
+    "policyRef": "policy-4",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  },
+  "device-0029-run3": {
+    "attrs_subject": {
+      "role": "security",
+      "organization": "acme",
+      "department": "engineering",
+      "office": "HQ-2",
+      "deviceType": "sensor",
+      "location": "L3"
+    },
+    "attrs_object": {
+      "resourceType": "doorLock",
+      "ownerDept": "engineering",
+      "sensitivityLevel": "high",
+      "location": "L1"
+    },
+    "policyId": "policy-4",
+    "policyRef": "policy-4",
+    "fogId": "fog-1",
+    "domainId": "domain-1"
+  }
+}
